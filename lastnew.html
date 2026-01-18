@@ -1,0 +1,2213 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GhorKhujo - Find Your Perfect Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    /* ===== RESET & BASE STYLES ===== */
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      color: #2d3748;
+      line-height: 1.6;
+      background: #f7fafc;
+    }
+
+    .app-container {
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-link {
+      color: #4a5568;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      cursor: pointer;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link:hover {
+      color: #1e3a8a;
+    }
+
+    .nav-link.active {
+      color: #1e3a8a;
+      border-bottom: 2px solid #1e3a8a;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #4a5568;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: #1e3a8a;
+      color: white;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #1e40af;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.4);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #1e3a8a;
+      border: 2px solid #1e3a8a;
+    }
+
+    .btn-secondary:hover {
+      background: #1e3a8a;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #4a5568;
+      border: 2px solid #e2e8f0;
+    }
+
+    .btn-outline:hover {
+      border-color: #1e3a8a;
+      color: #1e3a8a;
+    }
+
+    .btn-danger {
+      background: #f56565;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #e53e3e;
+    }
+
+    .btn-small {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    /* ===== SEARCH BOX ===== */
+    .search-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      margin-top: 2rem;
+    }
+
+    .search-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #4a5568;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #1e3a8a;
+    }
+
+    /* ===== SECTIONS ===== */
+    .page-section {
+      display: none;
+      width: 100%;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .section-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: #718096;
+    }
+
+    /* ===== PROPERTY CARDS ===== */
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .property-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .property-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .property-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+
+    .property-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1e3a8a;
+    }
+
+    .favorite-btn {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(255, 255, 255, 0.95);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .favorite-btn:hover {
+      transform: scale(1.1);
+      background: white;
+    }
+
+    .favorite-btn.active {
+      color: #f56565;
+    }
+
+    .property-content {
+      padding: 1.5rem;
+    }
+
+    .property-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 0.5rem;
+    }
+
+    .property-location {
+      color: #718096;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .property-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 1rem;
+    }
+
+    .property-amenities {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .amenity {
+      font-size: 0.85rem;
+      color: #718096;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .property-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* ===== FILTER SIDEBAR ===== */
+    .listing-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .filter-sidebar {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 100px;
+    }
+
+    .filter-header {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .filter-group {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .filter-group:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .filter-group h4 {
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #2d3748;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: #4a5568;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #48bb78;
+    }
+
+    .price-range {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .price-range input {
+      width: 100%;
+    }
+
+    /* ===== PROPERTY DETAIL PAGE ===== */
+    .detail-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .image-carousel {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      margin-bottom: 2rem;
+    }
+
+    .carousel-main {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.9);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      font-size: 1.5rem;
+      color: #2d3748;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-nav:hover {
+      background: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .carousel-prev {
+      left: 1rem;
+    }
+
+    .carousel-next {
+      right: 1rem;
+    }
+
+    .carousel-thumbnails {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    .thumbnail {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      border: 3px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .thumbnail.active {
+      border-color: #1e3a8a;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+
+    .detail-main {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .detail-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .detail-meta {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #718096;
+      font-size: 0.95rem;
+    }
+
+    .detail-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-description {
+      color: #4a5568;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .amenities-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .amenity-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #4a5568;
+      font-size: 0.95rem;
+    }
+
+    .detail-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .booking-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .booking-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .reviews-section {
+      margin-top: 2rem;
+    }
+
+    .review-card {
+      background: #f7fafc;
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: #2d3748;
+    }
+
+    .review-rating {
+      color: #fbbf24;
+    }
+
+    .review-text {
+      color: #4a5568;
+      line-height: 1.6;
+    }
+
+    /* ===== AUTH PAGES ===== */
+    .auth-container {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    }
+
+    .auth-box {
+      background: white;
+      padding: 3rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      max-width: 450px;
+      width: 100%;
+    }
+
+    .auth-box h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #2d3748;
+    }
+
+    .auth-form .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .auth-form input {
+      width: 100%;
+    }
+
+    .form-error {
+      color: #f56565;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    .form-success {
+      background: #c6f6d5;
+      color: #22543d;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      text-align: center;
+      display: none;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #718096;
+    }
+
+    .auth-footer a {
+      color: #1e3a8a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== DASHBOARD ===== */
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: calc(100% - 80px);
+    }
+
+    .dashboard-sidebar {
+      background: white;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+      padding: 2rem 0;
+    }
+
+    .dashboard-nav {
+      list-style: none;
+    }
+
+    .dashboard-nav-item {
+      padding: 1rem 2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #4a5568;
+      font-weight: 500;
+    }
+
+    .dashboard-nav-item:hover {
+      background: #f7fafc;
+      color: #48bb78;
+    }
+
+    .dashboard-nav-item.active {
+      background: #c6f6d5;
+      color: #22543d;
+      border-right: 3px solid #48bb78;
+    }
+
+    .dashboard-content {
+      padding: 2rem;
+      background: #f7fafc;
+    }
+
+    .dashboard-header {
+      margin-bottom: 2rem;
+    }
+
+    .dashboard-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2d3748;
+    }
+
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #48bb78;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: #718096;
+      font-size: 0.95rem;
+    }
+
+    .dashboard-table {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .table-header h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #f7fafc;
+      padding: 1rem 1.5rem;
+      text-align: left;
+      font-weight: 600;
+      color: #4a5568;
+      font-size: 0.9rem;
+    }
+
+    td {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      color: #4a5568;
+    }
+
+    tr:hover {
+      background: #f7fafc;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-confirmed {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-cancelled {
+      background: #fed7d7;
+      color: #742a2a;
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 15px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90%;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.75rem;
+      color: #718096;
+      cursor: pointer;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      color: #2d3748;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #2d3748;
+      color: white;
+      padding: 3rem 2rem 1.5rem;
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #48bb78;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-links a {
+      color: #cbd5e0;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #48bb78;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: #48bb78;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e0;
+    }
+
+    /* ===== LOADING ===== */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #718096;
+    }
+
+    .empty-state-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ===== TABS ===== */
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 2rem;
+    }
+
+    .tab {
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: #718096;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+
+    .tab:hover {
+      color: #48bb78;
+    }
+
+    .tab.active {
+      color: #48bb78;
+      border-bottom-color: #48bb78;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ===== NOTIFICATION ===== */
+    .notification {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .search-form {
+        grid-template-columns: 1fr;
+      }
+
+      .listing-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-sidebar {
+        position: relative;
+        top: 0;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-container {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-sidebar {
+        display: none;
+      }
+
+      .properties-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs {
+        overflow-x: auto;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-container"><!-- NAVIGATION -->
+   <nav class="navbar">
+    <div class="nav-container">
+     <div class="logo" id="logo"><span>🏠</span> <span id="app-name">GhorKhujo</span>
+     </div>
+     <ul class="nav-menu" id="nav-menu">
+      <li><a class="nav-link active" data-page="home">Home</a></li>
+      <li><a class="nav-link" data-page="listings">Properties</a></li>
+      <li><a class="nav-link" data-page="login">Login</a></li>
+      <li><a class="nav-link" data-page="signup">Sign Up</a></li>
+      <li><a class="nav-link" data-page="user-dashboard">Dashboard</a></li>
+     </ul>
+     <div class="hamburger" id="hamburger"><span></span> <span></span> <span></span>
+     </div>
+    </div>
+   </nav><!-- HOME PAGE -->
+   <section id="home" class="page-section active">
+    <div class="hero">
+     <div class="hero-content">
+      <h1 id="hero-title">Discover Your Dream Space</h1>
+      <p id="hero-subtitle">Search from thousands of properties across Bangladesh. Find rooms, flats, and homes perfect for students and professionals.</p>
+      <div class="search-box">
+       <form class="search-form" id="home-search-form">
+        <div class="form-group"><label for="search-location">Location</label> <input style="color: black;" type="text" id="search-location" placeholder="e.g., Dhaka, Chittagong">
+        </div>
+        <div class="form-group"><label for="search-type">Property Type</label> <select style="color: black;" id="search-type"> <option value="">All Types</option> <option value="room">Room</option> <option value="flat">Flat</option> <option value="house">House</option> </select>
+        </div>
+        <div class="form-group"><label for="search-rent">Max Rent (৳)</label> <input style="color: black;" type="number" id="search-rent" placeholder="15000">
+        </div>
+        <div class="form-group"><button type="submit" class="btn btn-primary"> <span id="search-button-text">Search Properties</span> </button>
+        </div>
+       </form>
+      </div>
+     </div>
+    </div>
+    <div class="section-content">
+     <div class="section-header">
+      <h2>Featured Properties</h2>
+      <p>Handpicked homes perfect for your needs</p>
+     </div>
+     <div class="properties-grid" id="home-properties"><!-- Properties will be loaded here -->
+     </div>
+    </div>
+   </section><!-- LISTING PAGE -->
+   <section id="listings" class="page-section">
+    <div class="section-content">
+     <div class="listing-layout">
+      <aside class="filter-sidebar">
+       <div class="filter-header">
+        <h3>Filters</h3><button class="btn btn-small btn-outline" id="clear-filters">Clear</button>
+       </div>
+       <div class="filter-group">
+        <h4>Property Type</h4>
+        <div class="checkbox-group"><label class="checkbox-label"> <input type="checkbox" name="type" value="room"> <span>Room</span> </label> <label class="checkbox-label"> <input type="checkbox" name="type" value="flat"> <span>Flat</span> </label> <label class="checkbox-label"> <input type="checkbox" name="type" value="house"> <span>House</span> </label>
+        </div>
+       </div>
+       <div class="filter-group">
+        <h4>Price Range</h4>
+        <div class="form-group"><label>Min Price (৳)</label> <input type="number" id="filter-min-price" placeholder="0">
+        </div>
+        <div class="form-group"><label>Max Price (৳)</label> <input type="number" id="filter-max-price" placeholder="50000">
+        </div>
+       </div>
+       <div class="filter-group">
+        <h4>Amenities</h4>
+        <div class="checkbox-group"><label class="checkbox-label"> <input type="checkbox" name="amenity" value="WiFi"> <span>WiFi</span> </label> <label class="checkbox-label"> <input type="checkbox" name="amenity" value="AC"> <span>AC</span> </label> <label class="checkbox-label"> <input type="checkbox" name="amenity" value="Parking"> <span>Parking</span> </label> <label class="checkbox-label"> <input type="checkbox" name="amenity" value="Lift"> <span>Lift</span> </label>
+        </div>
+       </div><button class="btn btn-primary" id="apply-filters" style="width: 100%;">Apply Filters</button>
+      </aside>
+      <div>
+       <div class="section-header">
+        <h2>All Properties</h2>
+        <p id="property-count">Showing all properties</p>
+       </div>
+       <div class="properties-grid" id="listing-properties"><!-- Properties will be loaded here -->
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- PROPERTY DETAIL PAGE -->
+   <section id="property-detail" class="page-section">
+    <div class="section-content detail-container">
+     <div class="image-carousel">
+      <div class="carousel-main" id="carousel-main"><span>🏠</span> <button class="carousel-nav carousel-prev" id="carousel-prev">‹</button> <button class="carousel-nav carousel-next" id="carousel-next">›</button>
+      </div>
+      <div class="carousel-thumbnails" id="carousel-thumbnails"><!-- Thumbnails will be loaded here -->
+      </div>
+     </div>
+     <div class="detail-grid">
+      <div class="detail-main">
+       <h1 class="detail-title" id="detail-title">Property Title</h1>
+       <div class="detail-meta">
+        <div class="meta-item"><span>📍</span> <span id="detail-location">Location</span>
+        </div>
+        <div class="meta-item"><span>🏷️</span> <span id="detail-type">Type</span>
+        </div>
+       </div>
+       <div class="detail-price" id="detail-price">
+        ৳0/month
+       </div>
+       <p class="detail-description" id="detail-description">Property description will appear here.</p>
+       <h3 style="margin-bottom: 1rem; font-family: 'Poppins', sans-serif;">Amenities</h3>
+       <div class="amenities-list" id="detail-amenities"><!-- Amenities will be loaded here -->
+       </div>
+       <div class="reviews-section">
+        <h3 style="margin-bottom: 1rem; font-family: 'Poppins', sans-serif;">Reviews &amp; Ratings</h3>
+        <div id="reviews-list">
+         <div class="review-card">
+          <div class="review-header"><span class="review-author">Rashed Khan</span> <span class="review-rating">⭐⭐⭐⭐⭐</span>
+          </div>
+          <p class="review-text">Great place! Very comfortable and well maintained. The landlord is very responsive.</p>
+         </div>
+         <div class="review-card">
+          <div class="review-header"><span class="review-author">Sumaiya Ahmed</span> <span class="review-rating">⭐⭐⭐⭐</span>
+          </div>
+          <p class="review-text">Good location and nice amenities. Highly recommended for students.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="detail-sidebar">
+       <div class="booking-card">
+        <h3>Book This Property</h3>
+        <form id="property-booking-form">
+         <div class="form-group"><label for="booking-name">Full Name</label> <input type="text" id="booking-name" required>
+         </div>
+         <div class="form-group"><label for="booking-email">Email</label> <input type="email" id="booking-email" required>
+         </div>
+         <div class="form-group"><label for="booking-phone">Phone</label> <input type="tel" id="booking-phone" required>
+         </div>
+         <div class="form-group"><label for="booking-checkin">Check-in Date</label> <input type="date" id="booking-checkin" required>
+         </div>
+         <div class="form-group"><label for="booking-checkout">Check-out Date</label> <input type="date" id="booking-checkout" required>
+         </div><button type="submit" class="btn btn-primary" style="width: 100%;" id="booking-submit-btn"> <span id="booking-btn-text">Book Now</span> </button>
+        </form>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- LOGIN PAGE -->
+   <section id="login" class="page-section">
+    <div class="auth-container">
+     <div class="auth-box">
+      <h2>Welcome Back</h2>
+      <div class="form-success" id="login-success">
+       Login successful!
+      </div>
+      <form class="auth-form" id="login-form">
+       <div class="form-group"><label for="login-email">Email</label> <input type="email" id="login-email" required>
+        <div class="form-error" id="login-email-error">
+         Please enter a valid email
+        </div>
+       </div>
+       <div class="form-group"><label for="login-password">Password</label> <input type="password" id="login-password" required>
+        <div class="form-error" id="login-password-error">
+         Password is required
+        </div>
+       </div><button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+      </form>
+      <div class="auth-footer">
+       Don't have an account? <a href="#" data-page="signup">Sign up</a>
+      </div>
+     </div>
+    </div>
+   </section><!-- SIGNUP PAGE -->
+   <section id="signup" class="page-section">
+    <div class="auth-container">
+     <div class="auth-box">
+      <h2>Create Account</h2>
+      <div class="form-success" id="signup-success">
+       Account created successfully!
+      </div>
+      <form class="auth-form" id="signup-form">
+       <div class="form-group"><label for="signup-name">Full Name</label> <input type="text" id="signup-name" required>
+        <div class="form-error" id="signup-name-error">
+         Name is required
+        </div>
+       </div>
+       <div class="form-group"><label for="signup-email">Email</label> <input type="email" id="signup-email" required>
+        <div class="form-error" id="signup-email-error">
+         Please enter a valid email
+        </div>
+       </div>
+       <div class="form-group"><label for="signup-account-type">Account Type</label> <select id="signup-account-type" required> <option value="">Select account type</option> <option value="tenant">Tenant</option> <option value="owner">Owner</option> </select>
+        <div class="form-error" id="signup-account-type-error">
+         Please select an account type
+        </div>
+       </div>
+       <div class="form-group"><label for="signup-password">Password</label> <input type="password" id="signup-password" required>
+        <div class="form-error" id="signup-password-error">
+         Password must be at least 6 characters
+        </div>
+       </div>
+       <div class="form-group"><label for="signup-confirm">Confirm Password</label> <input type="password" id="signup-confirm" required>
+        <div class="form-error" id="signup-confirm-error">
+         Passwords do not match
+        </div>
+       </div><button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+      </form>
+      <div class="auth-footer">
+       Already have an account? <a href="#" data-page="login">Login</a>
+      </div>
+     </div>
+    </div>
+   </section><!-- USER DASHBOARD -->
+   <section id="user-dashboard" class="page-section">
+    <div class="dashboard-container">
+     <aside class="dashboard-sidebar">
+      <ul class="dashboard-nav">
+       <li class="dashboard-nav-item active" data-tab="bookings"><span>📅</span> <span>My Bookings</span></li>
+       <li class="dashboard-nav-item" data-tab="favorites"><span>❤️</span> <span>Favorites</span></li>
+       <li class="dashboard-nav-item" data-tab="profile"><span>👤</span> <span>Profile</span></li>
+      </ul>
+     </aside>
+     <div class="dashboard-content"><!-- Bookings Tab -->
+      <div id="bookings-tab" class="tab-content active">
+       <div class="dashboard-header">
+        <h2>My Bookings</h2>
+        <p>View and manage your property bookings</p>
+       </div>
+       <div id="bookings-list"><!-- Bookings will be loaded here -->
+       </div>
+      </div><!-- Favorites Tab -->
+      <div id="favorites-tab" class="tab-content">
+       <div class="dashboard-header">
+        <h2>Favorite Properties</h2>
+        <p>Properties you've saved for later</p>
+       </div>
+       <div class="properties-grid" id="favorites-list">
+        <div class="empty-state">
+         <div class="empty-state-icon">
+          ❤️
+         </div>
+         <h3>No Favorites Yet</h3>
+         <p>Start adding properties to your favorites</p>
+        </div>
+       </div>
+      </div><!-- Profile Tab -->
+      <div id="profile-tab" class="tab-content">
+       <div class="dashboard-header">
+        <h2>My Profile</h2>
+        <p>Update your personal information</p>
+       </div>
+       <div class="booking-card" style="max-width: 600px;">
+        <form id="profile-form">
+         <div class="form-group"><label for="profile-name">Full Name</label> <input type="text" id="profile-name" placeholder="name">
+         </div>
+         <div class="form-group"><label for="profile-email">Email</label> <input type="email" id="profile-email" placeholder="@gmail.com">
+         </div>
+         <div class="form-group"><label for="profile-phone">Phone</label> <input type="tel" id="profile-phone" placeholder="phone">
+         </div>
+         <div class="form-group"><label for="profile-address">Address</label> <input type="text" id="profile-address" placeholder="Dhaka">
+         </div><button type="submit" class="btn btn-primary">Update Profile</button>
+        </form>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ADMIN DASHBOARD -->
+   <section id="admin-dashboard" class="page-section">
+    <div class="dashboard-container">
+     <aside class="dashboard-sidebar">
+      <ul class="dashboard-nav">
+       <li class="dashboard-nav-item active" data-tab="admin-overview"><span>📊</span> <span>Overview</span></li>
+       <li class="dashboard-nav-item" data-tab="admin-properties"><span>🏠</span> <span>Properties</span></li>
+       <li class="dashboard-nav-item" data-tab="admin-bookings"><span>📅</span> <span>Bookings</span></li>
+       <li class="dashboard-nav-item" data-tab="admin-users"><span>👥</span> <span>Users</span></li>
+      </ul>
+     </aside>
+     <div class="dashboard-content"><!-- Overview Tab -->
+      <div id="admin-overview-tab" class="tab-content active">
+       <div class="dashboard-header">
+        <h2>Dashboard Overview</h2>
+        <p>Quick stats and analytics</p>
+       </div>
+       <div class="dashboard-stats">
+        <div class="stat-card">
+         <div class="stat-value" id="total-properties">
+          12
+         </div>
+         <div class="stat-label">
+          Total Properties
+         </div>
+        </div>
+        <div class="stat-card">
+         <div class="stat-value" id="total-bookings">
+          48
+         </div>
+         <div class="stat-label">
+          Total Bookings
+         </div>
+        </div>
+        <div class="stat-card">
+         <div class="stat-value" id="total-users">
+          156
+         </div>
+         <div class="stat-label">
+          Total Users
+         </div>
+        </div>
+        <div class="stat-card">
+         <div class="stat-value">
+          ৳2.8M
+         </div>
+         <div class="stat-label">
+          Revenue
+         </div>
+        </div>
+       </div>
+      </div><!-- Properties Tab -->
+      <div id="admin-properties-tab" class="tab-content">
+       <div class="dashboard-header">
+        <h2>Manage Properties</h2><button class="btn btn-primary">Add New Property</button>
+       </div>
+       <div class="dashboard-table">
+        <div class="table-header">
+         <h3>All Properties</h3>
+        </div>
+        <table>
+         <thead>
+          <tr>
+           <th>Title</th>
+           <th>Location</th>
+           <th>Type</th>
+           <th>Price</th>
+           <th>Status</th>
+           <th>Actions</th>
+          </tr>
+         </thead>
+         <tbody id="admin-properties-table"><!-- Admin properties will be loaded here -->
+         </tbody>
+        </table>
+       </div>
+      </div><!-- Bookings Tab -->
+      <div id="admin-bookings-tab" class="tab-content">
+       <div class="dashboard-header">
+        <h2>Manage Bookings</h2>
+       </div>
+       <div class="dashboard-table">
+        <div class="table-header">
+         <h3>All Bookings</h3>
+        </div>
+        <table>
+         <thead>
+          <tr>
+           <th>User</th>
+           <th>Property</th>
+           <th>Check-in</th>
+           <th>Status</th>
+           <th>Actions</th>
+          </tr>
+         </thead>
+         <tbody id="admin-bookings-table"><!-- Admin bookings will be loaded here -->
+         </tbody>
+        </table>
+       </div>
+      </div><!-- Users Tab -->
+      <div id="admin-users-tab" class="tab-content">
+       <div class="dashboard-header">
+        <h2>Manage Users</h2>
+       </div>
+       <div class="dashboard-table">
+        <div class="table-header">
+         <h3>All Users</h3>
+        </div>
+        <table>
+         <thead>
+          <tr>
+           <th>Name</th>
+           <th>Email</th>
+           <th>Phone</th>
+           <th>Joined</th>
+           <th>Actions</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td>John Doe</td>
+           <td>john@example.com</td>
+           <td>+880 1234-567890</td>
+           <td>Jan 15, 2024</td>
+           <td>
+            <div class="table-actions"><button class="btn btn-small btn-outline">Edit</button> <button class="btn btn-small btn-danger">Delete</button>
+            </div></td>
+          </tr>
+          <tr>
+           <td>Sarah Ahmed</td>
+           <td>sarah@example.com</td>
+           <td>+880 9876-543210</td>
+           <td>Feb 3, 2024</td>
+           <td>
+            <div class="table-actions"><button class="btn btn-small btn-outline">Edit</button> <button class="btn btn-small btn-danger">Delete</button>
+            </div></td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="footer">
+    <div class="footer-content">
+     <div class="footer-section">
+      <h3 id="footer-brand">GhorKhujo</h3>
+      <p id="footer-tagline">Find Your Perfect Home</p>
+      <div class="social-icons">
+       <div class="social-icon">
+        📘
+       </div>
+       <div class="social-icon">
+        🐦
+       </div>
+       <div class="social-icon">
+        📷
+       </div>
+       <div class="social-icon">
+        💼
+       </div>
+      </div>
+     </div>
+     <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul class="footer-links">
+       <li><a href="#" data-page="home">Home</a></li>
+       <li><a href="#" data-page="listings">Properties</a></li>
+       <li><a href="#" data-page="login">Login</a></li>
+       <li><a href="#" data-page="signup">Sign Up</a></li>
+      </ul>
+     </div>
+     <div class="footer-section">
+      <h3>Contact</h3>
+      <p id="contact-email">📧 maksudulislam2004@gmail.com</p>
+      <p id="contact-phone">📞 +8801400040219</p>
+      <p>📍 Dhaka, Bangladesh</p>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p id="footer-copyright">© 2025 GhorKhujo. All rights reserved.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    
+    // ===== SAMPLE DATA =====
+     const sampleProperties = [
+      { id: '1', title: 'Cozy Studio Room', location: 'Dhanmondi, Dhaka', price: 8000, type: 'room', image: 'stdio.jpg', amenities: ['WiFi', 'AC', 'Attached Bath'], description: 'Perfect studio room for students with all modern amenities. Close to universities and public transport.' },
+      { id: '2', title: 'Spacious 2BHK Flat', location: 'Gulshan, Dhaka', price: 25000, type: 'flat', image: '2bhk.png', amenities: ['Parking', 'Lift', 'Security'], description: 'Modern 2BHK apartment in prime location. Ideal for small families or professionals.' },
+      { id: '3', title: 'Student-Friendly Room', location: 'Mohakhali, Dhaka', price: 6000, type: 'room', image: 'dorm student.jpg', amenities: ['WiFi', 'Meals', 'Laundry'], description: 'Affordable room with meal facilities. Perfect for students on a budget.' },
+      { id: '4', title: 'Luxury 3BHK Apartment', location: 'Banani, Dhaka', price: 40000, type: 'flat', image: '3bhk.jpg', amenities: ['Gym', 'Pool', 'Garden'], description: 'Premium apartment with world-class amenities and stunning views.' },
+      { id: '5', title: 'Budget Single Room', location: 'Mirpur, Dhaka', price: 5000, type: 'room', image: 'single.jpg', amenities: ['WiFi', 'Kitchen'], description: 'Simple and clean room with basic facilities. Great for working professionals.' },
+      { id: '6', title: 'Family House', location: 'Uttara, Dhaka', price: 35000, type: 'house', image: 'house.jpg', amenities: ['Garden', 'Parking', '3 Floors'], description: 'Spacious family house with private garden and parking space.' },
+      { id: '7', title: 'Modern Studio Flat', location: 'Bashundhara, Dhaka', price: 12000, type: 'flat', image: 'std.jpg', amenities: ['WiFi', 'AC', 'Lift'], description: 'Contemporary studio flat in a modern residential area.' },
+      { id: '8', title: 'Shared Room', location: 'Rampura, Dhaka', price: 4000, type: 'room', image: 'rm.jpg', amenities: ['WiFi', 'Shared Kitchen'], description: 'Affordable shared accommodation for students and interns.' },
+      { id: '9', title: 'Penthouse Suite', location: 'Gulshan 2, Dhaka', price: 60000, type: 'flat', image: 'pent.jpg', amenities: ['Gym', 'Pool', 'Rooftop', 'AC'], description: 'Luxurious penthouse with panoramic city views and premium facilities.' },
+      { id: '10', title: 'Bachelor Room', location: 'Mohammadpur, Dhaka', price: 7000, type: 'room', image: 'b.jpg', amenities: ['WiFi', 'AC'], description: 'Clean bachelor room in a quiet neighborhood with good transport links.' },
+      { id: '11', title: 'Garden Villa', location: 'Baridhara, Dhaka', price: 80000, type: 'house', image: 'vi.jpg', amenities: ['Garden', 'Swimming Pool', '4 Bedrooms'], description: 'Exclusive villa with large garden and premium facilities.' },
+      { id: '12', title: 'Office Space', location: 'Motijheel, Dhaka', price: 45000, type: 'flat', image: 'o.jpg', amenities: ['Lift', 'Parking', 'Security'], description: 'Commercial space perfect for small offices and startups.' }
+    ];
+    
+
+    // ===== CONFIGURATION =====
+    const defaultConfig = {
+      app_name: 'GhorKhujo',
+      tagline: 'Find Your Perfect Home',
+      hero_title: 'Discover Your Dream Space',
+      hero_subtitle: 'Search from thousands of properties across Bangladesh. Find rooms, flats, and homes perfect for students and professionals.',
+      search_button_text: 'Search Properties',
+      footer_text: '© 2025 GhorKhujo. All rights reserved.',
+      contact_email: '📧 maksudulislam2004@gmail.com',
+      contact_phone: '📞 +8801400040219',
+      background_color: '#1e3a8a',
+      surface_color: '#ffffff',
+      text_color: '#2d3748',
+      primary_action_color: '#1e3a8a',
+      secondary_action_color: '#4a5568',
+      font_family: 'Roboto',
+      font_size: 16
+    };
+
+    // ===== STATE =====
+    let currentPage = 'home';
+    let currentProperty = null;
+    let currentBookings = [];
+    let favorites = [];
+    let filteredProperties = [...sampleProperties];
+
+    // ===== DATA SDK INITIALIZATION =====
+    const dataHandler = {
+      onDataChanged(data) {
+        currentBookings = data;
+        if (currentPage === 'user-dashboard') {
+          renderBookings();
+        }
+        updateAdminStats();
+      }
+    };
+
+    async function initializeApp() {
+      // Render properties first, before SDK initialization
+      renderProperties(sampleProperties, 'home-properties');
+      renderProperties(sampleProperties, 'listing-properties');
+      renderAdminProperties();
+      updateAdminStats();
+
+      const dataResult = await window.dataSdk.init(dataHandler);
+      if (!dataResult.isOk) {
+        console.error('Failed to initialize data SDK');
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            // Update text content
+            document.getElementById('app-name').textContent = config.app_name || defaultConfig.app_name;
+            document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('search-button-text').textContent = config.search_button_text || defaultConfig.search_button_text;
+            document.getElementById('footer-brand').textContent = config.app_name || defaultConfig.app_name;
+            document.getElementById('footer-tagline').textContent = config.tagline || defaultConfig.tagline;
+            document.getElementById('footer-copyright').textContent = config.footer_text || defaultConfig.footer_text;
+            document.getElementById('contact-email').textContent = config.contact_email || defaultConfig.contact_email;
+            document.getElementById('contact-phone').textContent = config.contact_phone || defaultConfig.contact_phone;
+
+            // Update colors
+            const bgColor = config.background_color || defaultConfig.background_color;
+            const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+
+            document.querySelectorAll('.hero').forEach(el => {
+              el.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${bgColor} 100%)`;
+            });
+            document.querySelectorAll('.btn-primary').forEach(el => {
+              el.style.backgroundColor = primaryColor;
+              el.style.boxShadow = `0 4px 12px ${primaryColor}40`;
+            });
+            document.querySelectorAll('.logo, .property-price, .stat-value').forEach(el => {
+              el.style.color = primaryColor;
+            });
+            document.body.style.color = textColor;
+
+            // Update fonts
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseSize = config.font_size || defaultConfig.font_size;
+            const baseFontStack = 'Arial, sans-serif';
+
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.querySelectorAll('.hero h1').forEach(el => el.style.fontSize = `${baseSize * 1.875}px`);
+            document.querySelectorAll('.hero p').forEach(el => el.style.fontSize = `${baseSize * 1.25}px`);
+            document.querySelectorAll('.section-header h2').forEach(el => el.style.fontSize = `${baseSize * 1.5625}px`);
+            document.body.style.fontSize = `${baseSize}px`;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  if (window.elementSdk) {
+                    window.elementSdk.config.background_color = value;
+                    window.elementSdk.setConfig({ background_color: value });
+                  }
+                }
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  if (window.elementSdk) {
+                    window.elementSdk.config.surface_color = value;
+                    window.elementSdk.setConfig({ surface_color: value });
+                  }
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  if (window.elementSdk) {
+                    window.elementSdk.config.text_color = value;
+                    window.elementSdk.setConfig({ text_color: value });
+                  }
+                }
+              },
+              {
+                get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                set: (value) => {
+                  if (window.elementSdk) {
+                    window.elementSdk.config.primary_action_color = value;
+                    window.elementSdk.setConfig({ primary_action_color: value });
+                  }
+                }
+              },
+              {
+                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                set: (value) => {
+                  if (window.elementSdk) {
+                    window.elementSdk.config.secondary_action_color = value;
+                    window.elementSdk.setConfig({ secondary_action_color: value });
+                  }
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                if (window.elementSdk) {
+                  window.elementSdk.config.font_family = value;
+                  window.elementSdk.setConfig({ font_family: value });
+                }
+              }
+            },
+            fontSizeable: {
+              get: () => config.font_size || defaultConfig.font_size,
+              set: (value) => {
+                if (window.elementSdk) {
+                  window.elementSdk.config.font_size = value;
+                  window.elementSdk.setConfig({ font_size: value });
+                }
+              }
+            }
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['app_name', config.app_name || defaultConfig.app_name],
+            ['tagline', config.tagline || defaultConfig.tagline],
+            ['hero_title', config.hero_title || defaultConfig.hero_title],
+            ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+            ['search_button_text', config.search_button_text || defaultConfig.search_button_text],
+            ['footer_text', config.footer_text || defaultConfig.footer_text],
+            ['contact_email', config.contact_email || defaultConfig.contact_email],
+            ['contact_phone', config.contact_phone || defaultConfig.contact_phone]
+          ])
+        });
+      }
+    }
+
+    // ===== NAVIGATION =====
+    function navigateToPage(pageName) {
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(pageName).classList.add('active');
+      
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      document.querySelector(`[data-page="${pageName}"]`)?.classList.add('active');
+      
+      currentPage = pageName;
+      window.scrollTo(0, 0);
+    }
+
+    // Navigation event listeners
+    document.querySelectorAll('.nav-link, .footer-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = e.target.dataset.page || e.target.closest('[data-page]').dataset.page;
+        navigateToPage(page);
+      });
+    });
+
+    document.getElementById('logo').addEventListener('click', () => {
+      navigateToPage('home');
+    });
+
+    // Hamburger menu
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('nav-menu').classList.toggle('active');
+    });
+
+    // ===== PROPERTY RENDERING =====
+    function renderProperties(properties, containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+
+  properties.forEach(property => {
+    const card = document.createElement('div');
+    card.className = 'property-card';
+    card.innerHTML = `
+      <div class="property-image" style="position: relative; overflow: hidden;">
+        ${property.image ? 
+          `<img src="${property.image}" alt="${property.title}" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">` : 
+          `<span>${property.emoji || '🏠'}</span>`
+        }
+        <span class="property-badge">${property.type.toUpperCase()}</span>
+        <button class="favorite-btn ${favorites.includes(property.id) ? 'active' : ''}" data-id="${property.id}">
+          ${favorites.includes(property.id) ? '❤️' : '♡'}
+        </button>
+      </div>
+      <div class="property-content">
+        <h3 class="property-title">${property.title}</h3>
+        <div class="property-location">
+          <span>📍</span>
+          <span>${property.location}</span>
+        </div>
+        <div class="property-price">৳${property.price.toLocaleString()}/month</div>
+        <div class="property-amenities">
+          ${property.amenities.map(a => `<span class="amenity">✓ ${a}</span>`).join('')}
+        </div>
+        <div class="property-actions">
+          <button class="btn btn-primary" style="flex: 1;" data-id="${property.id}">View Details</button>
+        </div>
+      </div>
+    `;
+
+    card.querySelector('.btn-primary').addEventListener('click', () => {
+      viewPropertyDetail(property.id);
+    });
+
+    card.querySelector('.favorite-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFavorite(property.id);
+    });
+
+    container.appendChild(card);
+  });
+
+  if (properties.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">🏠</div>
+        <h3>No Properties Found</h3>
+        <p>Try adjusting your filters</p>
+      </div>
+    `;
+  }
+}
+
+    // ===== PROPERTY DETAIL =====
+function viewPropertyDetail(propertyId) {
+  currentProperty = sampleProperties.find(p => p.id === propertyId);
+  if (!currentProperty) return;
+
+  document.getElementById('detail-title').textContent = currentProperty.title;
+  document.getElementById('detail-location').textContent = currentProperty.location;
+  document.getElementById('detail-type').textContent = currentProperty.type.toUpperCase();
+  document.getElementById('detail-price').textContent = `৳${currentProperty.price.toLocaleString()}/month`;
+  document.getElementById('detail-description').textContent = currentProperty.description;
+
+  const amenitiesContainer = document.getElementById('detail-amenities');
+  amenitiesContainer.innerHTML = currentProperty.amenities.map(a => 
+    `<div class="amenity-item"><span>✓</span><span>${a}</span></div>`
+  ).join('');
+
+  // Update carousel with image
+  const carouselMain = document.getElementById('carousel-main');
+  if (currentProperty.image) {
+    carouselMain.innerHTML = `
+      <img src="${currentProperty.image}" alt="${currentProperty.title}" 
+           style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">
+      <button class="carousel-nav carousel-prev" id="carousel-prev">‹</button>
+      <button class="carousel-nav carousel-next" id="carousel-next">›</button>
+    `;
+  } else {
+    carouselMain.innerHTML = `
+      <span>${currentProperty.emoji || '🏠'}</span>
+      <button class="carousel-nav carousel-prev" id="carousel-prev">‹</button>
+      <button class="carousel-nav carousel-next" id="carousel-next">›</button>
+    `;
+  }
+
+  navigateToPage('property-detail');
+}
+
+    // ===== BOOKING =====
+    document.getElementById('property-booking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (currentBookings.length >= 999) {
+        showNotification('Maximum limit of 999 bookings reached. Please contact support.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('booking-submit-btn');
+      const btnText = document.getElementById('booking-btn-text');
+      const originalText = btnText.textContent;
+      
+      submitBtn.disabled = true;
+      btnText.innerHTML = '<span class="loading"></span>';
+
+      const booking = {
+        id: Date.now().toString(),
+        type: 'booking',
+        user_name: document.getElementById('booking-name').value,
+        user_email: document.getElementById('booking-email').value,
+        user_phone: document.getElementById('booking-phone').value,
+        property_id: currentProperty.id,
+        property_title: currentProperty.title,
+        check_in_date: new Date(document.getElementById('booking-checkin').value).toISOString(),
+        check_out_date: new Date(document.getElementById('booking-checkout').value).toISOString(),
+        status: 'pending',
+        total_price: currentProperty.price,
+        created_at: new Date().toISOString()
+      };
+
+      const result = await window.dataSdk.create(booking);
+
+      if (result.isOk) {
+        showNotification('Booking submitted successfully!');
+        document.getElementById('property-booking-form').reset();
+      } else {
+        showNotification('Failed to submit booking. Please try again.');
+      }
+
+      submitBtn.disabled = false;
+      btnText.textContent = originalText;
+    });
+
+    // ===== RENDER BOOKINGS =====
+    function renderBookings() {
+      const container = document.getElementById('bookings-list');
+      
+      if (currentBookings.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📋</div>
+            <h3>No Bookings Yet</h3>
+            <p>Your property bookings will appear here</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      currentBookings.forEach(booking => {
+        const card = document.createElement('div');
+        card.className = 'booking-card';
+        card.innerHTML = `
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <div style="color: #718096; font-size: 0.85rem; margin-bottom: 0.25rem;">Property</div>
+              <div style="font-weight: 600;">${booking.property_title}</div>
+            </div>
+            <div>
+              <div style="color: #718096; font-size: 0.85rem; margin-bottom: 0.25rem;">Name</div>
+              <div style="font-weight: 600;">${booking.user_name}</div>
+            </div>
+            <div>
+              <div style="color: #718096; font-size: 0.85rem; margin-bottom: 0.25rem;">Check-in</div>
+              <div style="font-weight: 600;">${new Date(booking.check_in_date).toLocaleDateString()}</div>
+            </div>
+            <div>
+              <div style="color: #718096; font-size: 0.85rem; margin-bottom: 0.25rem;">Status</div>
+              <div><span class="status-badge status-${booking.status}">${booking.status.toUpperCase()}</span></div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ===== FAVORITES =====
+    function toggleFavorite(propertyId) {
+      const index = favorites.indexOf(propertyId);
+      if (index > -1) {
+        favorites.splice(index, 1);
+      } else {
+        favorites.push(propertyId);
+      }
+      renderProperties(sampleProperties, 'home-properties');
+      renderProperties(filteredProperties, 'listing-properties');
+    }
+
+    // ===== FILTERS =====
+    document.getElementById('apply-filters').addEventListener('click', () => {
+      const typeCheckboxes = document.querySelectorAll('input[name="type"]:checked');
+      const amenityCheckboxes = document.querySelectorAll('input[name="amenity"]:checked');
+      const minPrice = parseInt(document.getElementById('filter-min-price').value) || 0;
+      const maxPrice = parseInt(document.getElementById('filter-max-price').value) || Infinity;
+
+      const selectedTypes = Array.from(typeCheckboxes).map(cb => cb.value);
+      const selectedAmenities = Array.from(amenityCheckboxes).map(cb => cb.value);
+
+      filteredProperties = sampleProperties.filter(property => {
+        const matchType = selectedTypes.length === 0 || selectedTypes.includes(property.type);
+        const matchPrice = property.price >= minPrice && property.price <= maxPrice;
+        const matchAmenities = selectedAmenities.length === 0 || 
+          selectedAmenities.every(amenity => property.amenities.includes(amenity));
+        
+        return matchType && matchPrice && matchAmenities;
+      });
+
+      renderProperties(filteredProperties, 'listing-properties');
+      document.getElementById('property-count').textContent = `Showing ${filteredProperties.length} properties`;
+    });
+
+    document.getElementById('clear-filters').addEventListener('click', () => {
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      document.getElementById('filter-min-price').value = '';
+      document.getElementById('filter-max-price').value = '';
+      filteredProperties = [...sampleProperties];
+      renderProperties(filteredProperties, 'listing-properties');
+      document.getElementById('property-count').textContent = 'Showing all properties';
+    });
+
+    // ===== SEARCH =====
+    document.getElementById('home-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const location = document.getElementById('search-location').value.toLowerCase();
+      const type = document.getElementById('search-type').value;
+      const maxRent = parseInt(document.getElementById('search-rent').value) || Infinity;
+
+      filteredProperties = sampleProperties.filter(p => {
+        const matchLocation = !location || p.location.toLowerCase().includes(location);
+        const matchType = !type || p.type === type;
+        const matchRent = p.price <= maxRent;
+        return matchLocation && matchType && matchRent;
+      });
+
+      renderProperties(filteredProperties, 'listing-properties');
+      navigateToPage('listings');
+    });
+
+    // ===== AUTH FORMS =====
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      if (email && password.length >= 6) {
+        document.getElementById('login-success').style.display = 'block';
+        setTimeout(() => {
+          navigateToPage('user-dashboard');
+        }, 1000);
+      }
+    });
+
+    document.getElementById('signup-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value;
+      const email = document.getElementById('signup-email').value;
+      const accountType = document.getElementById('signup-account-type').value;
+      const password = document.getElementById('signup-password').value;
+      const confirm = document.getElementById('signup-confirm').value;
+
+      if (name && email && accountType && password.length >= 6 && password === confirm) {
+        document.getElementById('signup-success').style.display = 'block';
+        setTimeout(() => {
+          navigateToPage('login');
+        }, 1000);
+      }
+    });
+
+    // ===== DASHBOARD TABS =====
+    document.querySelectorAll('.dashboard-nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const tab = item.dataset.tab;
+        
+        document.querySelectorAll('.dashboard-nav-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        document.getElementById(`${tab}-tab`).classList.add('active');
+
+        if (tab === 'bookings') {
+          renderBookings();
+        }
+      });
+    });
+
+    // ===== ADMIN DASHBOARD =====
+    function renderAdminProperties() {
+      const tbody = document.getElementById('admin-properties-table');
+      tbody.innerHTML = sampleProperties.map(p => `
+        <tr>
+          <td>${p.title}</td>
+          <td>${p.location}</td>
+          <td>${p.type.toUpperCase()}</td>
+          <td>৳${p.price.toLocaleString()}</td>
+          <td><span class="status-badge status-confirmed">Active</span></td>
+          <td>
+            <div class="table-actions">
+              <button class="btn btn-small btn-outline">Edit</button>
+              <button class="btn btn-small btn-danger">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateAdminStats() {
+      document.getElementById('total-properties').textContent = sampleProperties.length;
+      document.getElementById('total-bookings').textContent = currentBookings.length;
+      
+      const bookingsTableBody = document.getElementById('admin-bookings-table');
+      bookingsTableBody.innerHTML = currentBookings.map(b => `
+        <tr>
+          <td>${b.user_name}</td>
+          <td>${b.property_title}</td>
+          <td>${new Date(b.check_in_date).toLocaleDateString()}</td>
+          <td><span class="status-badge status-${b.status}">${b.status.toUpperCase()}</span></td>
+          <td>
+            <div class="table-actions">
+              <button class="btn btn-small btn-outline">View</button>
+              <button class="btn btn-small btn-danger">Cancel</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ===== PROFILE FORM =====
+    document.getElementById('profile-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showNotification('Profile updated successfully!');
+    });
+
+    // ===== NOTIFICATION =====
+    function showNotification(message) {
+      const notification = document.createElement('div');
+      notification.className = 'notification';
+      notification.textContent = message;
+      document.body.appendChild(notification);
+
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+    }
+
+    // ===== INITIALIZE APP =====
+    initializeApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9aa50856c7e54ea6',t:'MTc2NTEyMTA5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
